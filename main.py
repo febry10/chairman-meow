@@ -40,6 +40,14 @@ def validate_line(line):
         raise ValueError("line must be a single line")
     if not 1 <= len(stripped) <= 280:
         raise ValueError("line must be 1-280 characters, got %d" % len(stripped))
+    # The brief is name + reason in one line: the name must come first and
+    # the reason must be given explicitly with "because". Without either,
+    # the entry fails judge criterion 1 no matter how funny it reads.
+    if "because" not in stripped.lower():
+        raise ValueError("line must state why the cat is called that ('because')")
+    name_part = stripped.split("because", 1)[0].strip().rstrip(",")
+    if not name_part:
+        raise ValueError("line must name the cat before giving the reason")
     return stripped
 
 
